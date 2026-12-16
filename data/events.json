@@ -1,0 +1,56 @@
+{
+  "timezone": "America/Chicago",
+  "series": {
+    "coffee": {
+      "label": "coffee & co.",
+      "frequency": "Monthly, Saturday mornings",
+      "time_text": null,
+      "dates": [
+        {
+          "start": "2026-12-12T10:00:00-06:00",
+          "place": "Stargazer, 979 Springdale Rd",
+          "rsvp": "https://partiful.com/e/btrqUWUlJvxjhIbTbbMb"
+        },
+        {
+          "start": "2027-01-16T10:00:00-06:00",
+          "place": "Location to be announced",
+          "rsvp": "https://partiful.com/e/7Fp6P19WQbNDk4UVECdl"
+        }
+      ]
+    },
+    "admin": {
+      "label": "admin night",
+      "frequency": "Third Thursdays, 6:30–8:30pm",
+      "time_text": "6:30–8:30pm",
+      "dates": [
+        {
+          "start": "2026-12-17T18:30:00-06:00",
+          "place": "Simona’s, 2510 S Congress Ave",
+          "rsvp": "https://partiful.com/e/cCqfzWh9ELAqwNPwzSIs"
+        },
+        {
+          "start": "2027-01-21T18:30:00-06:00",
+          "place": "Simona’s, 2510 S Congress Ave",
+          "rsvp": "https://partiful.com/e/EdKcXDaz5sykNY8XG6df"
+        }
+      ]
+    },
+    "soft": {
+      "label": "soft sunday reset",
+      "frequency": "Every other week, Sunday afternoons",
+      "time_text": null,
+      "dates": [
+        {
+          "start": "2026-12-20T15:00:00-06:00",
+          "place": "Codependent, 301 West Ave",
+          "rsvp": "https://partiful.com/e/66Pt8B5sq3exYLHzbgLD"
+        },
+        {
+          "start": "2027-01-17T15:00:00-06:00",
+          "place": "Codependent, 301 West Ave",
+          "rsvp": "https://partiful.com/e/rDrjpivK3XDEo2xqc0wv"
+        }
+      ]
+    }
+  }
+}
