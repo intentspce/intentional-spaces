@@ -1,6 +1,7 @@
 # Intentional Spaces website
 
-A plain static site (no build step). `index.html` holds the pages, `css/style.css` the look,
+A plain static site (no build step) at https://intentspce.com. Each page is its own real URL so Google can index it:
+`index.html` (home), `events/`, `community/`, `inner-circle/`, `partner/`. `css/style.css` is the look,
 `js/site.js` the behavior, and the two files in `data/` hold what changes most often.
 
 ## The usual updates
@@ -22,12 +23,17 @@ daylight saving time); the helper script picks the right one for you.
 
 `type` is `event` or `business`. Only `title` is required. Links must start with `https://`.
 
-**Wording, photos, other links**: edit `index.html`. Photos live in `images/`.
+**Wording, photos, other links**: edit that page's `index.html`. Photos live in `images/`.
+The nav and footer are repeated in each of the five pages, so change them in all five.
+
+**SEO**: each page has its own title, description, canonical URL and social preview in its `<head>`.
+Event structured data is generated automatically from `data/events.json` (next two dates per series;
+dates whose place says "to be announced" are skipped). When you add a page, add it to `sitemap.xml`.
 
 ## Publishing
 
 The site is served by GitHub Pages from the `main` branch. Pushing a change publishes it in
-about a minute. The custom domain is set by the `CNAME` file (once added) and the DNS records
+about a minute. The custom domain is set by the `CNAME` file and the DNS records
 at the domain registrar.
 
 ## Test locally

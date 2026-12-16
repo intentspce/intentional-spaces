@@ -16,7 +16,9 @@
           "place": "Location to be announced",
           "rsvp": "https://partiful.com/e/7Fp6P19WQbNDk4UVECdl"
         }
-      ]
+      ],
+      "name": "Coffee & Co.",
+      "description": "A casual coffee social for good conversation and new faces. Come solo, bring a friend, stay a little or a while."
     },
     "admin": {
       "label": "admin night",
@@ -33,7 +35,10 @@
           "place": "Simona’s, 2510 S Congress Ave",
           "rsvp": "https://partiful.com/e/EdKcXDaz5sykNY8XG6df"
         }
-      ]
+      ],
+      "name": "Admin Night",
+      "description": "Bring your emails, applications or budget and make progress on life admin alongside other people. Come and go as you like.",
+      "duration_minutes": 120
     },
     "soft": {
       "label": "soft sunday reset",
@@ -50,7 +55,9 @@
           "place": "Codependent, 301 West Ave",
           "rsvp": "https://partiful.com/e/rDrjpivK3XDEo2xqc0wv"
         }
-      ]
+      ],
+      "name": "Soft Sunday Reset",
+      "description": "A small, calm gathering with guided journaling prompts and relaxed conversation. Not networking, not a party."
     }
   }
 }

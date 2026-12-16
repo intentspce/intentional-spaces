@@ -25,3 +25,7 @@ footer{text-align:center}
 .story{display:flex;flex-wrap:wrap;gap:2rem;align-items:center}.story>div{flex:2 1 20rem}.story p+p{margin-top:1rem}.story p{max-width:36rem}
 .host{flex:1 1 13rem;max-width:18rem;margin:0}.host img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:1rem}.host figcaption{font-family:Newsreader,Georgia,serif;font-style:italic;margin-top:.5rem}
 .facts{list-style:none;padding:0;font-size:.95rem}.facts li+li{margin-top:.25rem}
+.page-title{font-size:2.25rem;max-width:none;margin:0 0 1.5rem}
+.loc{font-style:normal;font-family:Figtree,system-ui,sans-serif;font-size:1rem;margin:-1rem 0 1.75rem}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:1rem;top:1rem;background:var(--bg);color:var(--ink);padding:.5rem 1rem;border-radius:.5rem;z-index:9}
+nav a[aria-current=page]{font-weight:600;text-decoration-thickness:2px}
