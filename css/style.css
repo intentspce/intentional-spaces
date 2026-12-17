@@ -30,5 +30,8 @@ footer{text-align:center}
 .skip{position:absolute;left:-999px;top:0}.skip:focus{left:1rem;top:1rem;background:var(--bg);color:var(--ink);padding:.5rem 1rem;border-radius:.5rem;z-index:9}
 nav a[aria-current=page]{font-weight:600;text-decoration-thickness:2px}
 .gintro{max-width:36rem;margin:0 0 1.5rem}.gsec{margin:0 0 2.5rem}.gsec h2{margin-bottom:.25rem}.gsec .when{margin:0 0 .75rem}
-.ggrid{columns:2 150px;column-gap:.5rem}.ggrid img{width:100%;height:auto;display:block;margin:0 0 .5rem;border-radius:.75rem;break-inside:avoid}
+
+.gintro{max-width:36rem;margin:0 0 1.5rem}.gsec{margin:0 0 2.5rem}.gsec h2{margin-bottom:.25rem}.gsec .when{margin:0 0 .75rem}
+.sub{margin:0 0 1rem}.sub h3{font-family:Figtree,system-ui,sans-serif;font-size:.95rem;font-weight:600;margin:0 0 .4rem}
+.strip{display:flex;gap:.4rem;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.4rem}.strip a{flex:none;scroll-snap-align:start;display:block}.strip img{display:block;height:9.5rem;width:auto;border-radius:.6rem}
 .morephotos{text-align:center;margin:.5rem 0 0}
