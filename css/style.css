@@ -23,7 +23,7 @@ h3{font-size:1.75rem}.when{font-weight:600;font-size:.95rem}
 footer{text-align:center}
 .tabs{display:flex;gap:.5rem;flex-wrap:wrap}.tabs button{font:inherit;color:inherit;background:none;border:1px solid;border-radius:99px;padding:.35rem 1rem;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.tabs[hidden]{display:none}
 .story{display:flex;flex-wrap:wrap;gap:2rem;align-items:center}.story>div{flex:2 1 20rem}.story p+p{margin-top:1rem}.story p{max-width:36rem}
-.host{flex:1 1 13rem;max-width:18rem;margin:0}.host img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:1rem}.host figcaption{font-family:Newsreader,Georgia,serif;font-style:italic;margin-top:.5rem}
+.host{flex:1 1 13rem;max-width:20rem;margin:0}.host img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:1rem}.host figcaption{font-family:Newsreader,Georgia,serif;font-style:italic;margin-top:.5rem}
 .facts{list-style:none;padding:0;font-size:.95rem}.facts li+li{margin-top:.25rem}
 .page-title{font-size:2.25rem;max-width:none;margin:0 0 1.5rem}
 .loc{font-style:normal;font-family:Figtree,system-ui,sans-serif;font-size:1rem;margin:-1rem 0 1.75rem}
