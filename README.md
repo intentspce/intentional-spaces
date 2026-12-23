@@ -32,6 +32,10 @@ phone numbers or private notes in it.
 **New Soft Sunday prompt**: in `prompts/index.html`, move the current "Latest" set into the top of the past list as a
 `<details class="set">`, then put the new set in the `latest` card. Update the card under "from the journal" in `community/index.html` too.
 
+**Prompt answers**: visitors post on `/prompts/` (`js/comments.js`); answers live in Firebase (project intentional-spaces-5905d,
+Intentional Spaces Google account). Review, delete or pause at `/moderate/`. The word filter and permissions are in the Firebase console
+under Firestore, Rules. `data/comments.json` is the public web config, not a secret.
+
 **Wording, photos, other links**: edit that page's `index.html`. Photos live in `images/`.
 The nav and footer are repeated in each of the five pages, so change them in all five.
 
