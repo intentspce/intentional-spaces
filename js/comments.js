@@ -33,12 +33,23 @@ const STARTERS = {
   '2026-08-23': ['I’m giving too much energy to…', 'I keep asking other people about…', 'Choosing myself looks like…'],
   '2026-08-09': ['Right now, the hard thing is…', 'If I just kept going…', 'I’m not sure it’ll work, but this week I’ll…'],
 };
+// One example per set, always labeled as ours. Never stored with visitors' answers; steps aside once a set has 3 real ones.
+const EXAMPLES = {
+  '2026-12-06': 'By March, I want to have people over for dinner once a month. I’d know it’s working if I stop apologizing for the mess. Today I’m texting two friends a date.',
+  '2026-11-22': 'I didn’t used to appreciate slow mornings. Then I had a year without any. Now I make the coffee before I look at my phone, and that’s the whole ritual.',
+  '2026-11-01': 'Lately I’ve noticed that I say “I’m good” before I’ve checked. I think it comes from not wanting to be a lot. This month I’m going to try answering honestly with one person.',
+  '2026-10-18': 'Most of my energy goes to other people’s deadlines. My week would feel better if one evening had nothing on it, so I’m guarding Tuesdays.',
+  '2026-10-04': 'I’ve always handled conflict by going quiet. Next time, I’ll say “I need a day, but I do want to talk about this.”',
+  '2026-08-23': 'I keep asking other people about a decision I already made. Choosing myself looks like not opening the group chat for this one.',
+  '2026-08-09': 'I’m not sure it’ll work, but this week I’ll send the application before it feels ready.',
+};
+const example = t => { const li = mk('li', 'example'); li.append(mk('p', 'tag', 'Example from Intentional Spaces'), mk('p', 'atext', t)); return li; };
 const DEFAULT = ['Lately I’ve been thinking about…', 'Honestly…', 'This week I’m going to…'];
 const mount = async box => {
   if (box.dataset.ready) return; box.dataset.ready = 1;
   const set = box.dataset.set, w = mk('div', 'answers'), ul = mk('ul'), n = mk('h3', '', 'answers');
   w.append(n, ul); box.append(w);
-  try { const all = (await api.list(set)).sort((a, b) => b.at - a.at); all.forEach(a => ul.append(row(a))); if (!all.length) ul.append(mk('li', 'none', 'This one’s wide open. Start us off?')); }
+  try { const all = (await api.list(set)).sort((a, b) => b.at - a.at); all.forEach(a => ul.append(row(a))); if (!all.length) ul.append(mk('li', 'none', 'This one’s wide open. Start us off?')); if (all.length < 3 && EXAMPLES[set]) ul.append(example(EXAMPLES[set])); }
   catch (e) { ul.append(mk('li', 'none', 'Answers aren’t loading right now. Try again in a bit.')); return; }
   if (!open) { w.append(mk('p', 'kind', 'New answers are paused right now.')); return; }
   const f = mk('form', 'aform');
