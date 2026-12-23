@@ -157,4 +157,8 @@
       if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && list.contains(t)) { t.scrollIntoView(); t.style.outline = '2px solid'; } }
     });
   }
+
+  // prompts page: a link to one set (/prompts/#2026-11-01) opens it
+  const setOpen = () => { const t = document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView(); } };
+  if ($('.set')) { setOpen(); addEventListener('hashchange', setOpen); }
 })();
