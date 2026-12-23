@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review answers | Intentional Spaces</title><meta name="robots" content="noindex,nofollow"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/style.css?v=20261223c"></head><body>
+<main class="w"><h1 class="page-title">review answers</h1><p id="who">Sign in with the Intentional Spaces Google account.</p><p style="margin:1rem 0;display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn" id="in" type="button" style="background:none;font:inherit;cursor:pointer">Sign in</button><button class="btn" id="sw" type="button" style="background:none;font:inherit;cursor:pointer" hidden></button></p><div class="board" id="l"></div></main>
+<script type="module">
+const V='https://www.gstatic.com/firebasejs/11.10.0/',$=i=>document.getElementById(i),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const cfg=await fetch('/data/comments.json').then(r=>r.json()),{initializeApp}=await import(V+'firebase-app.js'),A=await import(V+'firebase-auth.js'),F=await import(V+'firebase-firestore-lite.js');
+const app=initializeApp(cfg),auth=A.getAuth(app),db=F.getFirestore(app),S=F.doc(db,'settings','comments');
+$('in').onclick=()=>auth.currentUser?A.signOut(auth):A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>{$('who').textContent='Sign-in didn’t finish: '+e.code});
+A.onAuthStateChanged(auth,async u=>{$('l').textContent='';$('in').textContent=u?'Sign out':'Sign in';$('sw').hidden=true;if(!u){$('who').textContent='Sign in with the Intentional Spaces Google account.';return}
+ try{const rep=new Set((await F.getDocs(F.collection(db,'reports'))).docs.map(d=>d.id));
+  const all=(await F.getDocs(F.query(F.collection(db,'answers'),F.orderBy('at','desc'),F.limit(200)))).docs.map(d=>({id:d.id,...d.data()}));
+  all.sort((a,b)=>rep.has(b.id)-rep.has(a.id));$('who').textContent=all.length+' recent answers, '+all.filter(a=>rep.has(a.id)).length+' reported.';
+  let on=!!(await F.getDoc(S)).data()?.open;const lab=()=>{$('sw').textContent=on?'Pause new answers':'Turn answers back on';$('sw').hidden=false};lab();$('sw').onclick=async()=>{await F.setDoc(S,{open:!on});on=!on;lab()};
+  all.forEach(a=>{const c=mk('article');c.append(mk('p','kind',(rep.has(a.id)?'REPORTED · ':'')+a.set+' · '+(a.name||'Anonymous')),mk('p','atext',a.text));const r=mk('div','row');
+   const b=mk('button','btn','Delete');b.type='button';b.onclick=async()=>{if(b.textContent==='Delete'){b.textContent='Tap again to delete';return}await F.deleteDoc(F.doc(db,'answers',a.id));if(rep.has(a.id))await F.deleteDoc(F.doc(db,'reports',a.id));c.remove()};r.append(b);
+   if(rep.has(a.id)){const k=mk('button','btn','Keep');k.type='button';k.onclick=async()=>{await F.deleteDoc(F.doc(db,'reports',a.id));k.remove()};r.append(k)}c.append(r);$('l').append(c)});
+ }catch(e){$('who').textContent=e.code==='permission-denied'?'That account can’t review answers. Sign in with the Intentional Spaces account.':'Couldn’t load: '+e.code}});
+</script></body></html>
