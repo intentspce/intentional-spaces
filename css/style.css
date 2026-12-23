@@ -52,3 +52,31 @@ nav a[aria-current=page]{font-weight:600;text-decoration-thickness:2px}
 .next .row{margin:0}
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.5rem;margin-bottom:1.5rem}.steps h3{margin-bottom:.35rem}
 @media(max-width:640px){.next li{grid-template-columns:1fr}.next .row{margin-top:.5rem}.hub section{margin-top:3rem}}
+
+/* ---------- contrast: full-width color bands from the brand palette ----------
+   .head = page title band, .band = section band; add .sand, .taupe or .dark for color. */
+:root{--bg:#f5f1e8;--ink:#432c20;--mocha:#826553;--sand:#dfd6c5;--taupe:#c9bba9;--deep:#513d32;--card:#fffdf8;--on:#f5f1e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241b16;--ink:#f3ead9;--mocha:#5f4838;--sand:#352820;--taupe:#46362b;--deep:#17100c;--card:#4a392e}}
+:root[data-theme="dark"]{--bg:#241b16;--ink:#f3ead9;--mocha:#5f4838;--sand:#352820;--taupe:#46362b;--deep:#17100c;--card:#4a392e}
+body{overflow-x:clip}
+nav{background:var(--bg)}
+header{background:var(--deep);color:var(--on)}
+.band,.head{position:relative;box-shadow:0 0 0 100vmax var(--b,var(--bg));background:var(--b,var(--bg));clip-path:inset(0 -100vmax)}
+.sand{--b:var(--sand)}.taupe{--b:var(--taupe)}.dark{--b:var(--deep);color:var(--on)}
+.head{--b:var(--deep);color:var(--on);margin-top:-3rem;margin-bottom:2.5rem;padding:3rem 0 2.75rem}
+.head .page-title{font-size:clamp(2.4rem,6vw,3.5rem);margin-bottom:1rem;max-width:20ch}
+.head p:last-child{margin-bottom:0}
+.head .btn.solid{background:var(--on);color:#432c20;border-color:var(--on)}
+article{box-shadow:0 1px 2px rgb(67 44 32/.12),0 6px 18px rgb(67 44 32/.07)}
+article,.empty{background:var(--card)}
+.events article .btn[data-rsvp],.next .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dark .btn{background:var(--on);color:#432c20;border-color:var(--on)}
+.dark li{border-color:rgb(245 241 232/.25)!important}
+.hub section.band{margin-top:0;padding:3.25rem 0}.hub .board{margin-bottom:3.5rem}
+.hub.w{padding-bottom:0}.story{padding-block:4rem}
+.photos{background:var(--deep);padding:.5rem}
+footer{background:var(--deep);color:var(--on)}
+.band.sand+.w.band.taupe{margin:0}
+.gsec+.gsec{border-top:1px solid var(--taupe);padding-top:2rem}
+.pause{margin-bottom:1.75rem}
+body{min-height:100vh;display:flex;flex-direction:column}body>main{flex:1 0 auto;width:100%}

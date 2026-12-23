@@ -36,6 +36,9 @@ The nav and footer are repeated in each of the five pages, so change them in all
 Event structured data is generated automatically from `data/events.json` (next two dates per series;
 dates whose place says "to be announced" are skipped). When you add a page, add it to `sitemap.xml`.
 
+**Section colors**: add `band` plus `sand`, `taupe` or `dark` to a section for a full-width color. Colors are set at the
+bottom of `css/style.css`. After changing the CSS or JS, bump the `?v=` date on every page so visitors get the new version.
+
 ## Publishing
 
 The site is served by GitHub Pages from the `main` branch. Pushing a change publishes it in
