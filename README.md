@@ -29,6 +29,9 @@ the day after they happen. Everything else leaves 60 days after it was posted. P
 (`--image /images/board/name.jpg --alt "What it shows"`). This repository is public: never put emails,
 phone numbers or private notes in it.
 
+**New Soft Sunday prompt**: in `prompts/index.html`, move the current "Latest" set into the top of the past list as a
+`<details class="set">`, then put the new set in the `latest` card. Update the card under "from the journal" in `community/index.html` too.
+
 **Wording, photos, other links**: edit that page's `index.html`. Photos live in `images/`.
 The nav and footer are repeated in each of the five pages, so change them in all five.
 
