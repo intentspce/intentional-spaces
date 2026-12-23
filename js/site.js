@@ -79,31 +79,82 @@
     });
   }
 
+  // ---------- community hub: next dates across every series ----------
+  const next = $('#next-list');
+  if (next) getJSON('/data/events.json').then(data => {
+    const tz = { timeZone: data.timezone || 'America/Chicago' }, now = Date.now();
+    const all = Object.values(data.series).flatMap(s => s.dates.map(d => ({ ...d, s })))
+      .filter(d => new Date(d.start).getTime() + 3 * 36e5 > now)
+      .sort((a, b) => new Date(a.start) - new Date(b.start)).slice(0, 5);
+    if (!all.length) return;
+    next.textContent = '';
+    all.forEach(d => {
+      const t = new Date(d.start), li = mk('li'), mid = mk('div');
+      li.appendChild(mk('span', 'd', t.toLocaleDateString('en-US', { ...tz, weekday: 'short', month: 'short', day: 'numeric' })));
+      mid.appendChild(mk('p', 'n', d.s.name));
+      const time = d.s.time_text || t.toLocaleTimeString('en-US', { ...tz, hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(/\s/g, '').toLowerCase();
+      mid.appendChild(mk('p', '', time + ' · ' + d.place));
+      li.appendChild(mid);
+      if (/^https:\/\//.test(d.rsvp || '')) { const a = mk('a', 'btn', 'RSVP free'); a.href = d.rsvp; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'RSVP free for ' + d.s.name); const r = mk('div', 'row'); r.appendChild(a); li.appendChild(r); }
+      next.appendChild(li);
+    });
+  }).catch(() => {});
+
   // ---------- community board (data/board.json) ----------
+  // Types match the choices on the Tally form. See README for the fields.
+  const KINDS = { event: ['Event', 'Events'], business: ['Business', 'Businesses'], project: ['Creative project', 'Projects'],
+                  win: ['Good news', 'Good news'], ask: ['Looking for', 'Looking for'], opportunity: ['Opportunity', 'Opportunities'] };
   const list = $('#board-list'), tabs = $('#board-tabs');
   if (list && tabs) {
     let posts = [], f = 'all';
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); // YYYY-MM-DD
+    const nice = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    const plus = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+    // events leave after their (last) day; everything else 60 days after it was posted
+    const live = p => p && p.title && KINDS[p.type] && (p.date ? (p.end_date || p.date) >= today : !p.posted || plus(p.posted, 60) >= today);
+    const card = p => {
+      const a = mk('article'); if (p.id) a.id = p.id;
+      if (/^\/images\/board\//.test(p.image || '')) { const im = mk('img'); im.src = p.image; im.alt = p.image_alt || ''; im.loading = 'lazy'; a.appendChild(im); }
+      a.appendChild(mk('p', 'kind', KINDS[p.type][0]));
+      a.appendChild(mk('h3', '', p.title));
+      const m = [p.date && nice(p.date) + (p.end_date ? ' to ' + nice(p.end_date) : ''), p.time, p.where].filter(Boolean).join(' · ');
+      if (m) a.appendChild(mk('p', 'when', m));
+      if (p.blurb) a.appendChild(mk('p', '', p.blurb));
+      if (p.support) { const h = mk('p', 'help'); h.appendChild(mk('b', '', 'How to show up')); h.appendChild(document.createTextNode(p.support)); a.appendChild(h); }
+      if (p.by) a.appendChild(mk('p', 'kind', 'Shared by ' + p.by));
+      const row = mk('div', 'row');
+      if (/^https:\/\//.test(p.link || '')) { const l = mk('a', 'btn', 'Learn more'); l.href = p.link; l.target = '_blank'; l.rel = 'noopener nofollow'; l.setAttribute('aria-label', 'Learn more about ' + p.title); row.appendChild(l); }
+      if (p.id) {
+        const s = mk('button', 'btn', 'Share'); s.type = 'button'; s.setAttribute('aria-label', 'Share ' + p.title);
+        s.onclick = async () => {
+          const url = SITE + '/community/#' + p.id;
+          try { if (navigator.share) await navigator.share({ title: p.title, url }); else { await navigator.clipboard.writeText(url); s.textContent = 'Link copied'; setTimeout(() => { s.textContent = 'Share'; }, 2000); } } catch (e) { /* closed the share sheet */ }
+        };
+        row.appendChild(s);
+      }
+      if (row.firstChild) a.appendChild(row);
+      return a;
+    };
     const render = () => {
       list.textContent = '';
-      const v = posts.filter(p => f === 'all' || p.type === f);
-      if (!v.length) { list.appendChild(mk('p', '', posts.length ? 'Nothing here yet.' : 'The first posts land here soon. Be one of them.')); return; }
-      v.forEach(p => {
-        const a = mk('article');
-        a.appendChild(mk('h3', '', p.title || ''));
-        const m = [p.when, p.where].filter(Boolean).join(' · ');
-        if (m) a.appendChild(mk('p', 'when', m));
-        if (p.blurb) a.appendChild(mk('p', '', p.blurb));
-        if (p.by) a.appendChild(mk('p', 'when', 'Shared by ' + p.by));
-        if (/^https:\/\//.test(p.link || '')) { const l = mk('a', 'btn', 'Learn more'); l.href = p.link; l.target = '_blank'; l.rel = 'noopener'; a.appendChild(l); }
-        list.appendChild(a);
-      });
+      if (!posts.length) {
+        const e = mk('div', 'empty'); e.appendChild(mk('h3', '', 'the first posts land here soon'));
+        e.appendChild(mk('p', '', 'Launching something, hosting something, or proud of something? Be one of the first.')); list.appendChild(e); return;
+      }
+      posts.filter(p => f === 'all' || p.type === f).forEach(p => list.appendChild(card(p)));
     };
-    tabs.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      f = b.dataset.f;
-      tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const tab = (k, label) => {
+      const b = mk('button', '', label); b.type = 'button'; b.setAttribute('aria-pressed', k === f);
+      b.onclick = () => { f = k; tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); };
+      tabs.appendChild(b);
+    };
+    getJSON('/data/board.json').then(d => { posts = (Array.isArray(d) ? d : []).filter(live); }).catch(() => {}).then(() => {
+      // dated posts first, soonest at the top; then newest posts
+      posts.sort((a, b) => (a.date && b.date) ? a.date.localeCompare(b.date) : a.date ? -1 : b.date ? 1 : (b.posted || '').localeCompare(a.posted || ''));
+      const kinds = Object.keys(KINDS).filter(k => posts.some(p => p.type === k));
+      if (kinds.length > 1) { tab('all', 'All'); kinds.forEach(k => tab(k, KINDS[k][1])); tabs.hidden = false; }
       render();
+      if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && list.contains(t)) { t.scrollIntoView(); t.style.outline = '2px solid'; } }
     });
-    getJSON('/data/board.json').then(d => { posts = Array.isArray(d) ? d : []; }).catch(() => {}).then(() => { tabs.hidden = !posts.length; render(); });
   }
 })();

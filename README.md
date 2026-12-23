@@ -16,12 +16,18 @@ If every date has passed it says "Next date coming soon" and the button goes to 
 Dates in `events.json` are ISO times with the Austin offset (-06:00 in winter, -05:00 during
 daylight saving time); the helper script picks the right one for you.
 
-**Community board post** (edit `data/board.json`, a list of posts):
+**Community board post**: use the helper, which checks the post before saving it to `data/board.json`:
 
-    [{"type": "event", "title": "Name", "when": "Sat, Feb 7", "where": "Place",
-      "blurb": "One or two sentences.", "by": "Name", "link": "https://..."}]
+    python3 tools/add_post.py event "Post title" --by "First name" --date 2027-02-06 --time "2-5pm" \
+        --where "Place" --blurb "One or two sentences." --support "How people can help" --link https://...
+    python3 tools/add_post.py --list
+    python3 tools/add_post.py --remove post-id
+    python3 tools/add_post.py --prune      # delete posts that have already expired
 
-`type` is `event` or `business`. Only `title` is required. Links must start with `https://`.
+Types: `event`, `business`, `project`, `win`, `ask`, `opportunity`. Events need `--date` and leave the page
+the day after they happen. Everything else leaves 60 days after it was posted. Photos go in `images/board/`
+(`--image /images/board/name.jpg --alt "What it shows"`). This repository is public: never put emails,
+phone numbers or private notes in it.
 
 **Wording, photos, other links**: edit that page's `index.html`. Photos live in `images/`.
 The nav and footer are repeated in each of the five pages, so change them in all five.
