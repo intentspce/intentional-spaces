@@ -23,11 +23,22 @@ const row = a => {
   r.onclick = async () => { r.disabled = true; try { await api.report(a.id); } catch (e) { /* already reported */ } r.textContent = 'Reported, thank you'; };
   f.append(r); li.append(f); return li;
 };
+// Sentence starters, one per question. Tapping one begins the visitor's own answer.
+const STARTERS = {
+  '2026-12-06': ['By March, I want to…', 'I’d know it’s working if…', 'One small thing I can do today is…'],
+  '2026-11-22': ['I didn’t used to appreciate…', 'What changed my mind was…', 'I want to say thank you to…'],
+  '2026-11-01': ['Lately I’ve noticed that I…', 'I think it comes from…', 'This month I’m going to try…'],
+  '2026-10-18': ['I could use more structure around…', 'Most of my energy goes to…', 'My week would feel better if…'],
+  '2026-10-04': ['I’m ready to do this differently:', 'I’ve always handled it by…', 'Next time, I’ll choose…'],
+  '2026-08-23': ['I’m giving too much energy to…', 'I keep asking other people about…', 'Choosing myself looks like…'],
+  '2026-08-09': ['Right now, the hard thing is…', 'If I just kept going…', 'I’m not sure it’ll work, but this week I’ll…'],
+};
+const DEFAULT = ['Lately I’ve been thinking about…', 'Honestly…', 'This week I’m going to…'];
 const mount = async box => {
   if (box.dataset.ready) return; box.dataset.ready = 1;
   const set = box.dataset.set, w = mk('div', 'answers'), ul = mk('ul'), n = mk('h3', '', 'answers');
   w.append(n, ul); box.append(w);
-  try { const all = (await api.list(set)).sort((a, b) => b.at - a.at); all.forEach(a => ul.append(row(a))); if (!all.length) ul.append(mk('li', 'none', 'No answers yet. Yours can be the first.')); }
+  try { const all = (await api.list(set)).sort((a, b) => b.at - a.at); all.forEach(a => ul.append(row(a))); if (!all.length) ul.append(mk('li', 'none', 'This one’s wide open. Start us off?')); }
   catch (e) { ul.append(mk('li', 'none', 'Answers aren’t loading right now. Try again in a bit.')); return; }
   if (!open) { w.append(mk('p', 'kind', 'New answers are paused right now.')); return; }
   const f = mk('form', 'aform');
@@ -37,12 +48,27 @@ const mount = async box => {
 <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="skip">
 <p class="kind">This is public. Leave out last names, contact details and anything you’d rather keep in your journal. If you’re going through something heavy, you can call or text 988 any time.</p>
 <button class="btn solid">Post</button><p class="kind msg" role="status"></p>`;
+  const st = mk('div', 'starters'); st.append(mk('p', 'kind', 'Not sure where to begin? Tap one and keep going.'));
+  let used = '';
+  (STARTERS[set] || DEFAULT).forEach((x, i) => {
+    const b = mk('button', '', x); b.type = 'button';
+    b.onclick = () => {
+      const ta = f.elements.text, start = x.replace(/…$/, '') + ' ', cur = ta.value;
+      ta.value = !cur.trim() || cur === used ? start : cur.trimEnd() + '\n' + start; // never overwrite what they wrote
+      used = cur.trim() && cur !== used ? '' : start;
+      f.elements.q.value = STARTERS[set] && ta.value === start ? i + 1 : 0; // more than one starter = all of it
+      ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    };
+    st.append(b);
+  });
+  f.querySelector('textarea').before(st);
   w.append(f);
   const msg = f.querySelector('.msg'), btn = f.querySelector('button');
   f.onsubmit = async e => {
     e.preventDefault();
     const text = f.elements.text.value.trim(), name = f.elements.name.value.trim(), q = +f.elements.q.value;
     if (f.elements.website.value || text.length < 2) return;
+    if (f.elements.text.value === used) { msg.textContent = 'Good start. Finish the sentence, then post.'; f.elements.text.focus(); return; }
     let last = 0; try { last = +localStorage.lastAnswer || 0; } catch (x) { /* private mode */ }
     if (Date.now() - last < 30000) { msg.textContent = 'Give it a few seconds before posting again.'; return; }
     btn.disabled = true; msg.textContent = 'Posting…';
