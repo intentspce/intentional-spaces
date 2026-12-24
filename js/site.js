@@ -161,4 +161,11 @@
   // prompts page: a link to one set (/prompts/#2026-11-01) opens it
   const setOpen = () => { const t = document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView(); } };
   if ($('.set')) { setOpen(); addEventListener('hashchange', setOpen); }
+
+  // Home Screen clip: plays once when it scrolls into view
+  const clip = $('.save video');
+  if (clip && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); clip.play().catch(() => {}); } }, { threshold: .6 });
+    io.observe(clip);
+  }
 })();
