@@ -101,7 +101,7 @@ const HOST = {
 };
 const hostRows = set => HOST[set] ? [{ id: `host-${set}-1`, host: true, set, name: 'Tay', ...combine(HOST[set]), at: new Date(set + 'T12:00:00') }] : [];
 // Several answers become one numbered post. A single answer is saved plainly with its question number.
-const MAX = 600; // the database rules enforce this too
+const MAX = 1500; // per post; replies stop at 600. The database rules enforce both.
 function combine(list) {
   const a = list.map((t, i) => [i + 1, t.trim()]).filter(x => x[1]);
   return a.length === 1 ? { q: a[0][0], text: a[0][1] } : { q: 0, text: a.map(x => x.join('. ')).join('\n\n') };
@@ -149,7 +149,7 @@ ${SKIP}
   // A tapped starter with nothing after it counts as blank.
   const entry = () => combine(boxes.map(t => t.dataset.start && t.value.trim() === t.dataset.start.trim() ? '' : t.value));
   const left = f.querySelector('.count');
-  const count = () => { const n = entry().text.length; left.textContent = `${n} of ${MAX} characters${n > MAX ? '. Trim it a little to post.' : ''}`; };
+  const count = () => { const n = entry().text.length; left.textContent = `${n.toLocaleString('en-US')} of ${MAX.toLocaleString('en-US')} characters${n > MAX ? '. Trim it a little to post.' : ''}`; };
   count();
   const msg = f.querySelector('.msg'), btn = f.querySelector('.btn');
   f.onsubmit = async e => {
