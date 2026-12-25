@@ -25,6 +25,7 @@ const row = a => {
 };
 // Sentence starters, one per question. Tapping one begins the visitor's own answer.
 const STARTERS = {
+  '2027-01-03': ['2026 taught me…', 'I’d make room for…', 'This week, I’m going to…'],
   '2026-12-06': ['By March, I want to…', 'I’d know it’s working if…', 'One small thing I can do today is…'],
   '2026-11-22': ['I didn’t used to appreciate…', 'What changed my mind was…', 'I want to say thank you to…'],
   '2026-11-01': ['Lately I’ve noticed that I…', 'I think it comes from…', 'This month I’m going to try…'],
@@ -35,6 +36,7 @@ const STARTERS = {
 };
 // One example per set, always labeled as ours. Never stored with visitors' answers; steps aside once a set has 3 real ones.
 const EXAMPLES = {
+  '2027-01-03': '2026 taught me that rest counts as doing something. I’d make room for long walks with no podcast. This week, I’m going to walk for 20 minutes on Tuesday and Thursday.',
   '2026-12-06': 'By March, I want to have people over for dinner once a month. I’d know it’s working if I stop apologizing for the mess. Today I’m texting two friends a date.',
   '2026-11-22': 'I didn’t used to appreciate slow mornings. Then I had a year without any. Now I make the coffee before I look at my phone, and that’s the whole ritual.',
   '2026-11-01': 'Lately I’ve noticed that I say “I’m good” before I’ve checked. I think it comes from not wanting to be a lot. This month I’m going to try answering honestly with one person.',
