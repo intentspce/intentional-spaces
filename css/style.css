@@ -98,3 +98,5 @@ body{min-height:100vh;display:flex;flex-direction:column}body>main{flex:1 0 auto
 .answers .example{background:var(--sand);border:0;border-radius:.9rem;padding:1rem 1.15rem;margin-top:.8rem}.example .tag{font-weight:600;font-size:.9rem;margin-bottom:.3rem}.example .atext{font-style:italic}
 .save{display:grid;grid-template-columns:1fr 17rem;gap:2.5rem;align-items:center}.save h3{margin:1.5rem 0 .5rem}.save ol{padding-left:1.3rem;display:grid;gap:.4rem;max-width:34rem}.save video{width:100%;height:auto;border-radius:1.5rem;display:block}
 @media(max-width:640px){.save{grid-template-columns:1fr}.save video{max-width:16rem;margin:auto}}@media(display-mode:standalone){#save{display:none}}
+/* replies */
+.answers .replies{margin:.4rem 0 0;padding-left:1rem;border-left:2px solid var(--taupe)}.answers .replies:empty{display:none}.answers .replies li{padding:.6rem 0}.answers .replies li:last-child{border-bottom:0}.rform[hidden]{display:none}.rform{margin:.4rem 0 1rem}
