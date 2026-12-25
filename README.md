@@ -60,3 +60,5 @@ at the domain registrar.
 ## Test locally
 
     python3 -m http.server 8000     # then open http://localhost:8000
+
+**Replies**: one level deep, name required. Posters can untick "Let people reply to this". Tay's own answers are in `HOST` in `js/comments.js` (set date, then one answer per question); they show with their set.

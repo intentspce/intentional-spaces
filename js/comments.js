@@ -37,7 +37,7 @@ const row = (a, replies = []) => {
   li.append(mk('p', 'atext', a.text));
   const f = mk('p', 'kind', [who + (a.host ? ', host' : ''), a.q ? 'on question ' + a.q : '', a.at.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })].filter(Boolean).join(' · ') + ' ');
   const ul = mk('ul', 'replies'); replies.forEach(x => ul.append(row(x)));
-  if (open && !a.parent) {
+  if (open && !a.parent && a.replies !== false) {
     const b = mk('button', 'linkish', 'Reply'); b.type = 'button'; b.setAttribute('aria-label', 'Reply to ' + who); b.setAttribute('aria-expanded', 'false');
     let form;
     b.onclick = () => {
@@ -56,13 +56,14 @@ const row = (a, replies = []) => {
 const replyForm = (a, who, ul, opener) => {
   const f = mk('form', 'aform rform'), k = 'r' + a.id;
   f.innerHTML = `<label for="${k}"></label><textarea id="${k}" name="text" rows="3" maxlength="600" required></textarea>
-<label for="n${k}">First name (optional)</label><input id="n${k}" name="name" maxlength="40" autocomplete="off">${SKIP}
+<label for="n${k}">First name</label><input id="n${k}" name="name" maxlength="40" autocomplete="off" required>${SKIP}
 <p class="kind">Replies are public. Be kind, and leave out last names and contact details.</p>
 <button class="btn solid">Post reply</button><p class="kind msg" role="status"></p>`;
   f.querySelector('label').textContent = 'Reply to ' + who;
   const msg = f.querySelector('.msg'), btn = f.querySelector('button');
   f.onsubmit = async e => {
     e.preventDefault();
+    if (!f.elements.name.value.trim()) { msg.textContent = 'Add your first name to reply.'; f.elements.name.focus(); return; }
     const x = await send(f, { set: a.set, q: 0, name: f.elements.name.value.trim(), text: f.elements.text.value.trim(), parent: a.id }, msg, btn);
     if (!x) return;
     const li = row(x); li.tabIndex = -1; ul.append(li); f.reset(); msg.textContent = ''; f.hidden = true; opener.setAttribute('aria-expanded', 'false'); li.focus();
@@ -82,7 +83,6 @@ const STARTERS = {
 };
 // One example per set, always labeled as ours. Never stored with visitors' answers; steps aside once a set has 3 real ones.
 const EXAMPLES = {
-  '2027-01-03': '2026 taught me that rest counts as doing something. I’d make room for long walks with no podcast. This week, I’m going to walk for 20 minutes on Tuesday and Thursday.',
   '2026-12-06': 'By March, I want to have people over for dinner once a month. I’d know it’s working if I stop apologizing for the mess. Today I’m texting two friends a date.',
   '2026-11-22': 'I didn’t used to appreciate slow mornings. Then I had a year without any. Now I make the coffee before I look at my phone, and that’s the whole ritual.',
   '2026-11-01': 'Lately I’ve noticed that I say “I’m good” before I’ve checked. I think it comes from not wanting to be a lot. This month I’m going to try answering honestly with one person.',
@@ -92,7 +92,13 @@ const EXAMPLES = {
   '2026-08-09': 'I’m not sure it’ll work, but this week I’ll send the application before it feels ready.',
 };
 // Tay's own answers, one per question. They show with their set and replace its example.
-const HOST = {};
+const HOST = {
+  '2027-01-03': [
+    '2026 taught me that the happiness I can create for myself is so much more valuable than the happiness I find externally. I am learning not to let the “good” or the “bad” in life affect the positivity, happiness and contentment I radiate on my own.',
+    'I’d make room for me. I’d put more time and consideration into what I need/want mentally and physically and decide if something is deserving of my time and energy.',
+    'Dedicate 1 hour a day to me-time. An hour where I don’t talk to anyone, do not look at my phone, and am able to completely align within myself to do exactly what I want.',
+  ],
+};
 const hostRows = set => (HOST[set] || []).map((text, i) => ({ id: `host-${set}-${i + 1}`, host: true, set, q: i + 1, name: 'Tay', text, at: new Date(set + 'T12:00:00') }));
 const example = t => { const li = mk('li', 'example'); li.append(mk('p', 'tag', 'Example from Intentional Spaces'), mk('p', 'atext', t)); return li; };
 const DEFAULT = ['Lately I’ve been thinking about…', 'Honestly…', 'This week I’m going to…'];
@@ -113,6 +119,7 @@ const mount = async box => {
   f.innerHTML = `<label for="t${set}">Your answer or comment</label><textarea id="t${set}" name="text" rows="4" maxlength="600" required></textarea>
 <div class="arow"><div><label for="q${set}">Which question?</label><select id="q${set}" name="q"><option value="0">All of it</option><option value="1">Question 1</option><option value="2">Question 2</option><option value="3">Question 3</option></select></div>
 <div><label for="n${set}">First name (optional)</label><input id="n${set}" name="name" maxlength="40" autocomplete="off"></div></div>
+<label class="check"><input type="checkbox" name="replies" checked> Let people reply to this</label>
 ${SKIP}
 <p class="kind">This is public. Leave out last names, contact details and anything you’d rather keep in your journal. If you’re going through something heavy, you can call or text 988 any time.</p>
 <button class="btn solid">Post</button><p class="kind msg" role="status"></p>`;
@@ -136,7 +143,7 @@ ${SKIP}
     e.preventDefault();
     const text = f.elements.text.value.trim(), name = f.elements.name.value.trim(), q = +f.elements.q.value;
     if (used && f.elements.text.value === used) { msg.textContent = 'Good start. Finish the sentence, then post.'; f.elements.text.focus(); return; }
-    const x = await send(f, { set, q, name, text }, msg, btn);
+    const x = await send(f, { set, q, name, text, replies: f.elements.replies.checked }, msg, btn);
     if (!x) return;
     ul.querySelector('.none')?.remove();
     const hosts = ul.querySelectorAll(':scope > .host'); if (hosts.length) hosts[hosts.length - 1].after(row(x)); else ul.prepend(row(x));
