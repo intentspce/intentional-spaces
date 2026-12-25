@@ -51,13 +51,46 @@
           "rsvp": "https://partiful.com/e/66Pt8B5sq3exYLHzbgLD"
         },
         {
+          "start": "2027-01-03T15:00:00-06:00",
+          "place": "Virtual, join from home",
+          "rsvp": "",
+          "virtual": true
+        },
+        {
           "start": "2027-01-17T15:00:00-06:00",
           "place": "Codependent, 301 West Ave",
           "rsvp": "https://partiful.com/e/rDrjpivK3XDEo2xqc0wv"
+        },
+        {
+          "start": "2027-01-31T15:00:00-06:00",
+          "place": "Codependent, 301 West Ave",
+          "rsvp": ""
+        },
+        {
+          "start": "2027-02-14T15:00:00-06:00",
+          "place": "Virtual, join from home",
+          "rsvp": "",
+          "virtual": true
+        },
+        {
+          "start": "2027-02-28T15:00:00-06:00",
+          "place": "Codependent, 301 West Ave",
+          "rsvp": ""
+        },
+        {
+          "start": "2027-03-14T15:00:00-05:00",
+          "place": "Codependent, 301 West Ave",
+          "rsvp": ""
+        },
+        {
+          "start": "2027-03-28T15:00:00-05:00",
+          "place": "Virtual, join from home",
+          "rsvp": "",
+          "virtual": true
         }
       ],
       "name": "Soft Sunday Reset",
-      "description": "A small, calm gathering with guided journaling prompts and relaxed conversation. Not networking, not a party."
+      "description": "Guided journaling prompts and relaxed conversation, some Sundays in person and some virtual. Not networking, not a party."
     }
   }
 }

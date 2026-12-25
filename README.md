@@ -29,6 +29,8 @@ the day after they happen. Everything else leaves 60 days after it was posted. P
 (`--image /images/board/name.jpg --alt "What it shows"`). This repository is public: never put emails,
 phone numbers or private notes in it.
 
+**Virtual dates**: add `"virtual": true` to a date in `data/events.json`. With no `rsvp` link, its button says "Join online" and opens `/prompts/`.
+
 **New Soft Sunday prompt**: in `prompts/index.html`, move the current "Latest" set into the top of the past list as a
 `<details class="set">`, then put the new set in the `latest` card. Update the card under "from the journal" in `community/index.html` too.
 

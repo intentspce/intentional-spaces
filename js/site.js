@@ -46,6 +46,7 @@
       document.querySelectorAll('[data-rsvp]').forEach(a => {
         const up = upcoming(data.series[a.dataset.rsvp]);
         if (up.length && /^https:\/\//.test(up[0].rsvp || '')) a.href = up[0].rsvp;
+        else if (up.length && up[0].virtual) { a.href = '/prompts/'; a.removeAttribute('target'); a.textContent = 'Join online'; }
         else { a.href = IG; a.textContent = 'Follow for dates'; }
       });
 
@@ -57,8 +58,8 @@
           const ev = {
             '@type': 'Event', name: s.name || s.label, description: s.description || undefined,
             startDate: d.start, eventStatus: 'https://schema.org/EventScheduled',
-            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-            location: { '@type': 'Place', name: d.place.split(',')[0], address: d.place + ', Austin, TX' },
+            eventAttendanceMode: 'https://schema.org/' + (d.virtual ? 'Online' : 'Offline') + 'EventAttendanceMode',
+            location: d.virtual ? { '@type': 'VirtualLocation', url: SITE + '/prompts/' } : { '@type': 'Place', name: d.place.split(',')[0], address: d.place + ', Austin, TX' },
             image: SITE + '/images/social.jpg',
             isAccessibleForFree: true,
             organizer: { '@type': 'Organization', name: 'Intentional Spaces', url: SITE + '/' }
@@ -96,6 +97,7 @@
       mid.appendChild(mk('p', '', time + ' · ' + d.place));
       li.appendChild(mid);
       if (/^https:\/\//.test(d.rsvp || '')) { const a = mk('a', 'btn', 'RSVP free'); a.href = d.rsvp; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'RSVP free for ' + d.s.name); const r = mk('div', 'row'); r.appendChild(a); li.appendChild(r); }
+      else if (d.virtual) { const a = mk('a', 'btn', 'Join online'); a.href = '/prompts/'; a.setAttribute('aria-label', 'Join ' + d.s.name + ' online'); const r = mk('div', 'row'); r.appendChild(a); li.appendChild(r); }
       next.appendChild(li);
     });
   }).catch(() => {});
