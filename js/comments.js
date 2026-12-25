@@ -91,7 +91,7 @@ const EXAMPLES = {
   '2026-08-23': 'I keep asking other people about a decision I already made. Choosing myself looks like not opening the group chat for this one.',
   '2026-08-09': 'I’m not sure it’ll work, but this week I’ll send the application before it feels ready.',
 };
-// Tay's own answers, one per question. They show with their set and replace its example.
+// Tay's own answers, one per question, shown as a single post. They show with their set and replace its example.
 const HOST = {
   '2027-01-03': [
     '2026 taught me that the happiness I can create for myself is so much more valuable than the happiness I find externally. I am learning not to let the “good” or the “bad” in life affect the positivity, happiness and contentment I radiate on my own.',
@@ -99,7 +99,13 @@ const HOST = {
     'Dedicate 1 hour a day to me-time. An hour where I don’t talk to anyone, do not look at my phone, and am able to completely align within myself to do exactly what I want.',
   ],
 };
-const hostRows = set => (HOST[set] || []).map((text, i) => ({ id: `host-${set}-${i + 1}`, host: true, set, q: i + 1, name: 'Tay', text, at: new Date(set + 'T12:00:00') }));
+const hostRows = set => HOST[set] ? [{ id: `host-${set}-1`, host: true, set, name: 'Tay', ...combine(HOST[set]), at: new Date(set + 'T12:00:00') }] : [];
+// Several answers become one numbered post. A single answer is saved plainly with its question number.
+const MAX = 600; // the database rules enforce this too
+function combine(list) {
+  const a = list.map((t, i) => [i + 1, t.trim()]).filter(x => x[1]);
+  return a.length === 1 ? { q: a[0][0], text: a[0][1] } : { q: 0, text: a.map(x => x.join('. ')).join('\n\n') };
+}
 const example = t => { const li = mk('li', 'example'); li.append(mk('p', 'tag', 'Example from Intentional Spaces'), mk('p', 'atext', t)); return li; };
 const DEFAULT = ['Lately I’ve been thinking about…', 'Honestly…', 'This week I’m going to…'];
 const mount = async box => {
@@ -115,39 +121,47 @@ const mount = async box => {
   }
   catch (e) { ul.append(mk('li', 'none', 'Answers aren’t loading right now. Try again in a bit.')); return; }
   if (!open) { w.append(mk('p', 'kind', 'New answers are paused right now.')); return; }
-  const f = mk('form', 'aform');
-  f.innerHTML = `<label for="t${set}">Your answer or comment</label><textarea id="t${set}" name="text" rows="4" maxlength="600" required></textarea>
-<div class="arow"><div><label for="q${set}">Which question?</label><select id="q${set}" name="q"><option value="0">All of it</option><option value="1">Question 1</option><option value="2">Question 2</option><option value="3">Question 3</option></select></div>
-<div><label for="n${set}">First name (optional)</label><input id="n${set}" name="name" maxlength="40" autocomplete="off"></div></div>
+  const f = mk('form', 'aform'), boxes = [];
+  f.append(mk('h4', '', 'Your turn'), mk('p', 'kind', 'Answer one, two or all three. They’ll go up together as one post.'));
+  [...box.querySelectorAll('.qs > li')].forEach((li, i) => {
+    const id = `t${set}-${i + 1}`, l = mk('label', '', `${i + 1}. ${li.firstChild.textContent.trim()}`), t = mk('textarea');
+    l.htmlFor = t.id = id; t.rows = 3; t.maxLength = MAX; t.dataset.start = '';
+    f.append(l);
+    const x = (STARTERS[set] || DEFAULT)[i];
+    if (x) {
+      const b = mk('button', '', x), st = mk('div', 'starters'); b.type = 'button'; b.setAttribute('aria-label', 'Start with: ' + x);
+      b.onclick = () => {
+        const start = x.replace(/…$/, '') + ' ';
+        if (!t.value.trim()) t.value = t.dataset.start = start; // never overwrite what they wrote
+        t.focus(); t.setSelectionRange(t.value.length, t.value.length); count();
+      };
+      st.append(b); f.append(st);
+    }
+    t.oninput = () => count(); f.append(t); boxes.push(t);
+  });
+  const end = mk('div', 'aform');
+  end.innerHTML = `<p class="kind count"></p><label for="n${set}">First name (optional)</label><input id="n${set}" name="name" maxlength="40" autocomplete="off">
 <label class="check"><input type="checkbox" name="replies" checked> Let people reply to this</label>
 ${SKIP}
 <p class="kind">This is public. Leave out last names, contact details and anything you’d rather keep in your journal. If you’re going through something heavy, you can call or text 988 any time.</p>
 <button class="btn solid">Post</button><p class="kind msg" role="status"></p>`;
-  const st = mk('div', 'starters'); st.append(mk('p', 'kind', 'Not sure where to begin? Tap one and keep going.'));
-  let used = '';
-  (STARTERS[set] || DEFAULT).forEach((x, i) => {
-    const b = mk('button', '', x); b.type = 'button';
-    b.onclick = () => {
-      const ta = f.elements.text, start = x.replace(/…$/, '') + ' ', cur = ta.value;
-      ta.value = !cur.trim() || cur === used ? start : cur.trimEnd() + '\n' + start; // never overwrite what they wrote
-      used = cur.trim() && cur !== used ? '' : start;
-      f.elements.q.value = STARTERS[set] && ta.value === start ? i + 1 : 0; // more than one starter = all of it
-      ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
-    };
-    st.append(b);
-  });
-  f.querySelector('textarea').before(st);
-  w.append(f);
-  const msg = f.querySelector('.msg'), btn = f.querySelector('button');
+  f.append(end); w.append(f);
+  // A tapped starter with nothing after it counts as blank.
+  const entry = () => combine(boxes.map(t => t.dataset.start && t.value.trim() === t.dataset.start.trim() ? '' : t.value));
+  const left = f.querySelector('.count');
+  const count = () => { const n = entry().text.length; left.textContent = `${n} of ${MAX} characters${n > MAX ? '. Trim it a little to post.' : ''}`; };
+  count();
+  const msg = f.querySelector('.msg'), btn = f.querySelector('.btn');
   f.onsubmit = async e => {
     e.preventDefault();
-    const text = f.elements.text.value.trim(), name = f.elements.name.value.trim(), q = +f.elements.q.value;
-    if (used && f.elements.text.value === used) { msg.textContent = 'Good start. Finish the sentence, then post.'; f.elements.text.focus(); return; }
-    const x = await send(f, { set, q, name, text, replies: f.elements.replies.checked }, msg, btn);
+    const a = entry();
+    if (a.text.length < 2) { msg.textContent = 'Answer at least one question, then post.'; boxes[0].focus(); return; }
+    if (a.text.length > MAX) { msg.textContent = `That’s ${a.text.length - MAX} characters too long. Trim it a little and try again.`; return; }
+    const x = await send(f, { set, ...a, name: f.elements.name.value.trim(), replies: f.elements.replies.checked }, msg, btn);
     if (!x) return;
     ul.querySelector('.none')?.remove();
     const hosts = ul.querySelectorAll(':scope > .host'); if (hosts.length) hosts[hosts.length - 1].after(row(x)); else ul.prepend(row(x));
-    f.reset(); msg.textContent = 'Posted. Thank you for sharing.';
+    f.reset(); boxes.forEach(t => { t.dataset.start = ''; }); count(); msg.textContent = 'Posted. Thank you for sharing.';
   };
 };
 document.querySelectorAll('[data-set]').forEach(b => { if (b.tagName !== 'DETAILS' || b.open) mount(b); else b.addEventListener('toggle', () => b.open && mount(b)); });
