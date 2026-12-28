@@ -62,3 +62,16 @@ at the domain registrar.
     python3 -m http.server 8000     # then open http://localhost:8000
 
 **Replies**: one level deep, name required. Posters can untick "Let people reply to this". Tay's own answers are in `HOST` in `js/comments.js` (set date, then one answer per question, shown as one post); they show with their set.
+
+## Legal pages, privacy and accessibility (added Dec 27, 2026)
+
+`privacy/`, `terms/`, `cookies/`, `refunds/` and `accessibility/` are plain pages linked from every footer. Their wording describes what the site
+does today, so **update them before you change how the site collects data**:
+
+- Adding analytics, ads, a pixel, an embed (YouTube, Instagram feed, maps) or a new form: update `privacy/` and `cookies/` first, and add a consent banner if the tool sets non-essential cookies.
+- Taking payments or selling tickets: update `refunds/` and `terms/`.
+- Changing the Firebase prompts feature: update `privacy/` (what is stored and for how long).
+- When you change a policy, change the "Last updated" date on that page.
+- Fonts are hosted in `fonts/` (Newsreader and Figtree, SIL Open Font License). Do not add Google Fonts links; that would send visitors' IP addresses to Google.
+- New photos need alt text. The gallery builder writes it; for other images add an `alt` that says what is in the picture.
+- Test accessibility after big changes: run axe-core on every page (`/home/claude/work/axe_run.py` in the build sandbox).

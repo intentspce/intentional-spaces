@@ -47,7 +47,7 @@ const row = (a, replies = []) => {
     f.append(b);
   }
   if (!a.host) {
-    const r = mk('button', 'linkish', 'Report'); r.type = 'button';
+    const r = mk('button', 'linkish', 'Report'); r.type = 'button'; r.setAttribute('aria-label', 'Report answer from ' + who);
     r.onclick = async () => { r.disabled = true; try { await api.report(a.id); } catch (e) { /* already reported */ } r.textContent = 'Reported, thank you'; };
     f.append(r);
   }
@@ -57,10 +57,10 @@ const replyForm = (a, who, ul, opener) => {
   const f = mk('form', 'aform rform'), k = 'r' + a.id;
   f.innerHTML = `<label for="${k}"></label><textarea id="${k}" name="text" rows="3" maxlength="600" required></textarea>
 <label for="n${k}">First name</label><input id="n${k}" name="name" maxlength="40" autocomplete="off" required>${SKIP}
-<p class="kind">Replies are public. Be kind, and leave out last names and contact details.</p>
+<p class="kind">Replies are public. Be kind, and leave out last names and contact details. By posting, you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
 <button class="btn solid">Post reply</button><p class="kind msg" role="status"></p>`;
   f.querySelector('label').textContent = 'Reply to ' + who;
-  const msg = f.querySelector('.msg'), btn = f.querySelector('button');
+  const msg = f.querySelector('.msg'), btn = f.querySelector('button'); btn.setAttribute('aria-label', 'Post reply to ' + who);
   f.onsubmit = async e => {
     e.preventDefault();
     if (!f.elements.name.value.trim()) { msg.textContent = 'Add your first name to reply.'; f.elements.name.focus(); return; }
@@ -143,7 +143,7 @@ const mount = async box => {
   end.innerHTML = `<p class="kind count"></p><label for="n${set}">First name (optional)</label><input id="n${set}" name="name" maxlength="40" autocomplete="off">
 <label class="check"><input type="checkbox" name="replies" checked> Let people reply to this</label>
 ${SKIP}
-<p class="kind">This is public. Leave out last names, contact details and anything you’d rather keep in your journal. If you’re going through something heavy, you can call or text 988 any time.</p>
+<p class="kind">This is public. Leave out last names, contact details and anything you’d rather keep in your journal. If you’re going through something heavy, you can call or text 988 any time. By posting, you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>. You must be 13 or older.</p>
 <button class="btn solid">Post</button><p class="kind msg" role="status"></p>`;
   f.append(end); w.append(f);
   // A tapped starter with nothing after it counts as blank.
@@ -151,7 +151,7 @@ ${SKIP}
   const left = f.querySelector('.count');
   const count = () => { const n = entry().text.length; left.textContent = `${n.toLocaleString('en-US')} of ${MAX.toLocaleString('en-US')} characters${n > MAX ? '. Trim it a little to post.' : ''}`; };
   count();
-  const msg = f.querySelector('.msg'), btn = f.querySelector('.btn');
+  const msg = f.querySelector('.msg'), btn = f.querySelector('.btn'); btn.setAttribute('aria-label', 'Post your answer');
   f.onsubmit = async e => {
     e.preventDefault();
     const a = entry();
