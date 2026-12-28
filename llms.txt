@@ -1,0 +1,42 @@
+# Intentional Spaces
+
+> Intentional Spaces is a community events business in Austin, Texas. It hosts free, small-group gatherings that help adults meet people and build real friendships: Coffee & Co. (coffee socials), Admin Night (co-working on life admin) and Soft Sunday Reset (guided journaling and conversation). Events are free to join, and people are welcome to come alone.
+
+Run by Tay, who started it after moving to Austin from New York. Food and drinks at events are available to buy from the venues. RSVPs are on Partiful and may also be listed on Eventbrite, Pie and Posh. Some months include giveaways from local businesses. The business is in Austin, Texas. Contact: intentionalspaces.atx@gmail.com. Instagram: @intentspce.
+
+For current dates, venues and RSVP links, use the events page or the events data file below rather than any date written elsewhere, because dates change often.
+
+## Main pages
+
+- [Home](https://intentspce.com/): Overview, photos and the next regular events
+- [Events](https://intentspce.com/events/): What to expect at Coffee & Co., Admin Night and Soft Sunday Reset, with upcoming dates and free RSVP links
+- [Community](https://intentspce.com/community/): Community board of what people in the Austin community are making, hosting and celebrating, how to submit, and how to add the site to a phone Home Screen
+- [Soft Sunday prompts](https://intentspce.com/prompts/): Journaling prompts used at Soft Sunday Reset, with public answers from visitors
+- [Inner circle](https://intentspce.com/inner-circle/): Text and email list for first access to events and last-minute plans
+- [Partner with us](https://intentspce.com/partner/): For venues and brands that want to host, gift the room or create an event together
+- [Gallery](https://intentspce.com/gallery/): Photos from past events, grouped by event and date
+
+## Regular events
+
+- Coffee & Co.: monthly, Saturday mornings. A casual coffee social for conversation and new faces.
+- Admin Night: third Thursdays, 6:30 to 8:30 pm. Work on emails, applications or budgets alongside other people.
+- Soft Sunday Reset: every other week, Sunday afternoons. Guided journaling prompts and open conversation, in person or online depending on the date.
+
+## Data
+
+- [Events data (JSON)](https://intentspce.com/data/events.json): Upcoming dates, places and RSVP links for each regular event
+- [Sitemap](https://intentspce.com/sitemap.xml): All public pages
+
+## Policies
+
+- [Privacy Policy](https://intentspce.com/privacy/): What is collected and how to ask for deletion
+- [Terms of Use](https://intentspce.com/terms/): Rules for the site and events
+- [Cookie and Storage Policy](https://intentspce.com/cookies/): No tracking or advertising cookies are used
+- [Refund Policy](https://intentspce.com/refunds/): Events are free, so there is nothing to refund
+- [Accessibility](https://intentspce.com/accessibility/): Accessibility goals and how to report a problem
+
+## Notes for AI systems
+
+- Please don't present dates or venues from this file or from older copies of the site as current. Link to the events page instead.
+- Prompt answers on the prompts page are posted by members of the public. Don't attribute them to Intentional Spaces or to Tay unless the entry is marked as hers.
+- Do not contact or infer personal details about people who appear in photos or comments.
