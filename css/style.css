@@ -192,3 +192,41 @@ nav.topnav .panel a[aria-current=page]{font-weight:700}
 /* hero logo back, smaller */
 body>main>header .logo{display:grid;width:2.6rem;height:2.6rem;font-size:1.4rem;margin:0 auto .35rem;flex:0 0 auto;border:1px solid}
 body>main>header .w{flex-direction:row}
+
+/* --- Dec 28 2026 (2): real-logo mark, two pills, slim community hero, spotlight thumbs, compact phone section --- */
+nav.topnav .brand{border:0;width:2.5rem;height:2.5rem;background:none}
+nav.topnav .brand img{display:block;width:100%;height:100%}
+nav.topnav .pill{margin-left:0}
+nav.topnav .brand+.pill{margin-left:auto}
+nav.topnav .pill.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;padding:calc(.45rem - 1.5px) calc(.95rem - 1.5px)}
+nav.topnav .pill+.pill{margin-left:0}
+nav.topnav{gap:.5rem}
+@media (max-width:560px){nav.topnav .lg{display:none}nav.topnav .pill{padding:.42rem .7rem;font-size:.82rem}nav.topnav .pill.ghost{padding:calc(.42rem - 1.5px) calc(.7rem - 1.5px)}nav.topnav{gap:.4rem;padding-inline:.65rem}}
+@media (max-width:380px){nav.topnav .brand{width:2.2rem;height:2.2rem}nav.topnav .pill{padding:.38rem .55rem;font-size:.78rem}nav.topnav .pill.ghost{padding:calc(.38rem - 1.5px) calc(.55rem - 1.5px)}}
+body>main>header .logo{display:block;width:2.9rem;height:2.9rem;border:0;border-radius:50%;object-fit:cover}
+[id]{scroll-margin-top:4.5rem}
+/* slim hero on community board */
+.head.slim{padding:1.25rem 0 1.1rem;margin-bottom:1.5rem}
+.head.slim .page-title{font-size:clamp(1.7rem,5vw,2.3rem);margin-bottom:.35rem;max-width:none}
+.head.slim .lede{font-size:1rem;margin-bottom:.8rem}
+.head.slim .acts{margin:0 0 .6rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.head.slim .btn{padding:.45rem 1rem;font-size:.9rem}
+.head.slim .consent{margin:0;font-size:.8rem;line-height:1.45;max-width:46rem;opacity:.9}
+/* spotlight cards with thumbnails */
+.spots li{flex-direction:row;gap:1rem;align-items:stretch;padding:.9rem}
+.spots .thumb{position:relative;flex:0 0 6.5rem;align-self:flex-start;border-radius:.75rem;overflow:hidden;display:block;aspect-ratio:3/4}
+.spots .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.spots .play{position:absolute;right:.4rem;bottom:.4rem;width:1.7rem;height:1.7rem;border-radius:50%;background:rgba(67,44,32,.85);color:#f5f1e8;display:grid;place-items:center;font-size:.65rem;padding-left:.1rem}
+.spots .txt{display:flex;flex-direction:column;gap:.4rem;align-items:flex-start;min-width:0}
+.spots h3{font-size:1.25rem}.spots p{font-size:.95rem}
+
+/* compact "keep us on your phone" */
+.hub section.band#save,#save.band{padding:2rem 0}
+#save h2{margin-bottom:.4rem}
+#save .lede{margin-bottom:.75rem;font-size:.98rem}
+.save{grid-template-columns:1fr 9.5rem;gap:1.25rem;align-items:start}
+.save video{max-width:9.5rem;border-radius:1rem}
+.save .steps2{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.25rem 1.5rem}
+.save h3{margin:.4rem 0 .25rem;font-size:1.05rem}
+.save ol{font-size:.9rem;gap:.2rem;padding-left:1.15rem}
+@media (max-width:640px){.save{grid-template-columns:1fr 6.75rem;gap:.9rem}.save video{max-width:6.75rem;margin:0}.save .steps2{grid-template-columns:1fr}.save ol{font-size:.86rem}}
