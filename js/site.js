@@ -41,7 +41,15 @@
         add(s.frequency);
         if (!up.length) { add('Next date coming soon'); return; }
         add('Next: ' + fmt(up[0].start, s.time_text) + ' · ' + up[0].place);
-        if (up[1]) add('Then: ' + fmt(up[1].start, s.time_text) + ' · ' + up[1].place);
+        if (up[1]) {
+          add('Then: ' + fmt(up[1].start, s.time_text) + ' · ' + up[1].place);
+          // the button covers the next date, so the one after it gets its own RSVP link
+          if (/^https:\/\//.test(up[1].rsvp || '')) {
+            const a = document.createElement('a'); a.href = up[1].rsvp; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'RSVP';
+            a.setAttribute('aria-label', 'RSVP for ' + (s.name || s.label) + ', ' + fmt(up[1].start, s.time_text));
+            el.append(' · ', a);
+          }
+        }
       });
       document.querySelectorAll('[data-rsvp]').forEach(a => {
         const up = upcoming(data.series[a.dataset.rsvp]);
