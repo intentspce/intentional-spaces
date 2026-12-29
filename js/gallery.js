@@ -19,7 +19,7 @@
     var nm = document.createElement('span'); nm.className = 'gname'; nm.textContent = title;
     var ct = document.createElement('span'); ct.className = 'gct'; ct.textContent = n + ' photos';
     cap.append(nm, ct); card.append(im, cap);
-    card.setAttribute('aria-label', title + ', ' + n + ' photos. Opens the gallery.'); card.setAttribute('aria-haspopup', 'dialog');
+    card.setAttribute('aria-haspopup', 'dialog');
     card.onclick = function () { dlg.showModal(); dlg.scrollTop = 0; document.documentElement.classList.add('glock'); };
     x.onclick = function () { dlg.close(); };
     dlg.addEventListener('close', function () { document.documentElement.classList.remove('glock'); card.focus(); });
