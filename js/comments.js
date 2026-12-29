@@ -136,6 +136,13 @@ const mount = async box => {
   catch (e) { ul.append(mk('li', 'none', 'Answers aren’t loading right now. Try again in a bit.')); return; }
   if (!open) { w.append(mk('p', 'kind', 'New answers are paused right now.')); return; }
   const f = mk('form', 'aform'), boxes = [];
+  const cta = mk('div', 'acta'), go = mk('button', 'btn solid', 'Share your answer'), hint = mk('p', 'kind', 'Answer one, two or all three. It opens right here, above everyone else’s.');
+  go.type = 'button'; go.setAttribute('aria-expanded', 'false'); go.setAttribute('aria-controls', 'form-' + set); cta.append(go, hint);
+  const setOpen = v => {
+    f.hidden = !v; go.setAttribute('aria-expanded', String(v)); go.textContent = v ? 'Close' : 'Share your answer';
+    if (v) { f.classList.remove('pop'); void f.offsetWidth; f.classList.add('pop'); boxes[0].focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  };
+  go.onclick = () => setOpen(f.hidden);
   f.append(mk('h4', '', 'Your turn'), mk('p', 'kind', 'Answer one, two or all three. They’ll go up together as one post.'));
   [...box.querySelectorAll('.qs > li')].forEach((li, i) => {
     const id = `t${set}-${i + 1}`, l = mk('label', '', `${i + 1}. ${li.firstChild.textContent.trim()}`), t = mk('textarea');
@@ -159,7 +166,7 @@ const mount = async box => {
 ${SKIP}
 <p class="kind">This is public. Leave out last names, contact details and anything you’d rather keep in your journal. If you’re going through something heavy, you can call or text 988 any time. By posting, you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>. You must be 13 or older.</p>
 <button class="btn solid">Post</button><p class="kind msg" role="status"></p>`;
-  f.append(end); w.append(f);
+  f.append(end); f.id = 'form-' + set; f.hidden = true; w.prepend(cta, f);
   // A tapped starter with nothing after it counts as blank.
   const entry = () => combine(boxes.map(t => t.dataset.start && t.value.trim() === t.dataset.start.trim() ? '' : t.value));
   const left = f.querySelector('.count');
@@ -175,7 +182,7 @@ ${SKIP}
     if (!x) return;
     ul.querySelector('.none')?.remove();
     const hosts = ul.querySelectorAll(':scope > .host'); if (hosts.length) hosts[hosts.length - 1].after(row(x)); else ul.prepend(row(x));
-    f.reset(); boxes.forEach(t => { t.dataset.start = ''; }); count(); msg.textContent = 'Posted. Thank you for sharing.';
+    f.reset(); boxes.forEach(t => { t.dataset.start = ''; }); count(); msg.textContent = ''; setOpen(false); hint.textContent = 'Posted. Thank you for sharing.';
   };
 };
 document.querySelectorAll('[data-set]').forEach(b => { if (b.tagName !== 'DETAILS' || b.open) mount(b); else b.addEventListener('toggle', () => b.open && mount(b)); });
