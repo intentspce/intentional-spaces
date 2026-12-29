@@ -140,7 +140,7 @@ body>main>header .btn{margin-top:.35rem;padding:.35rem 1rem;font-size:.92rem}
 html{scroll-behavior:smooth}
 ::selection{background:var(--mocha);color:var(--on)}
 h1,h2,h3{text-wrap:balance}
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--sand)}
+nav.topnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--sand)}
 .skip{z-index:30}
 .band>h2,.band .w>h2,main>section>h2{position:relative;padding-top:1rem}
 .band>h2::before,.band .w>h2::before,main>section>h2::before{content:"";position:absolute;top:0;left:0;width:2.25rem;height:2px;background:var(--mocha);border-radius:2px;opacity:.7}
@@ -162,3 +162,33 @@ footer h2{font-size:1.5rem}
 .spots li{background:var(--card);border-radius:1rem;padding:1.25rem 1.35rem;border:1px solid color-mix(in srgb,var(--taupe) 55%,transparent);display:flex;flex-direction:column;gap:.5rem;align-items:flex-start;box-shadow:0 8px 24px -12px rgba(67,44,32,.18)}
 .spots .tag{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);font-weight:600}
 .spots h3{margin:0;font-size:1.35rem}.spots p{margin:0}
+
+/* --- Dec 28 2026: hamburger menu + brand mark --- */
+nav.topnav{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem max(.9rem,env(safe-area-inset-left)) .55rem max(.9rem,env(safe-area-inset-right));font-size:.95rem}
+nav.topnav .brand{display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid currentColor;border-radius:50%;font-family:Newsreader,Georgia,serif;font-size:1.25rem;line-height:1;text-decoration:none;flex:none}
+nav.topnav .pill{margin-left:auto;background:var(--ink);color:var(--bg);border-radius:99px;padding:.45rem .95rem;font-weight:600;text-decoration:none;white-space:nowrap;font-size:.88rem}
+nav.topnav .pill[aria-current=page]{outline:2px solid var(--ink);outline-offset:2px}
+nav.topnav details.menu{position:static;flex:none}
+nav.topnav summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;padding:.45rem .7rem;border:1px solid currentColor;border-radius:99px;font-weight:600;min-height:2.4rem}
+nav.topnav summary::-webkit-details-marker{display:none}
+nav.topnav .bars,nav.topnav .bars::before,nav.topnav .bars::after{display:block;width:1.1rem;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .2s,background-color .2s}
+nav.topnav .bars::before,nav.topnav .bars::after{content:"";position:absolute;left:0}
+nav.topnav .bars::before{top:-.36rem}nav.topnav .bars::after{top:.36rem}
+nav.topnav details[open] .bars{background:transparent}
+nav.topnav details[open] .bars::before{transform:translateY(.36rem) rotate(45deg)}
+nav.topnav details[open] .bars::after{transform:translateY(-.36rem) rotate(-45deg)}
+nav.topnav .panel{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--sand);box-shadow:0 18px 30px -18px rgba(67,44,32,.35);padding:.5rem max(1.1rem,env(safe-area-inset-left)) 1.1rem;max-height:calc(100vh - 4rem);max-height:calc(100dvh - 4rem);overflow:auto}
+nav.topnav .panel ul{list-style:none;margin:0;padding:0}
+nav.topnav .panel>ul{max-width:34rem;margin:0 auto}
+nav.topnav .panel>ul>li{border-bottom:1px solid var(--sand);padding:.2rem 0}
+nav.topnav .panel>ul>li:last-child{border-bottom:0}
+nav.topnav .panel a{display:block;padding:.55rem .2rem;text-decoration:none;font-size:1.1rem}
+nav.topnav .panel>ul>li>a{font-family:Newsreader,Georgia,serif;font-size:1.35rem}
+nav.topnav .panel ul ul{padding:0 0 .4rem 1rem;border-left:2px solid var(--taupe);margin:0 0 .4rem .3rem}
+nav.topnav .panel ul ul a{font-size:1.02rem;padding:.4rem .2rem}
+nav.topnav a:hover,nav.topnav .panel a:hover{text-decoration:underline}
+nav.topnav .panel a[aria-current=page]{font-weight:700}
+@media (max-width:380px){nav.topnav .pill{padding:.4rem .7rem;font-size:.8rem}nav.topnav summary span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}nav.topnav summary{padding:.45rem .6rem}}
+/* hero logo back, smaller */
+body>main>header .logo{display:grid;width:2.6rem;height:2.6rem;font-size:1.4rem;margin:0 auto .35rem;flex:0 0 auto;border:1px solid}
+body>main>header .w{flex-direction:row}
