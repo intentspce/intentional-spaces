@@ -81,32 +81,46 @@ const STARTERS = {
   '2026-08-23': ['I’m giving too much energy to…', 'I keep asking other people about…', 'Choosing myself looks like…'],
   '2026-08-09': ['Right now, the hard thing is…', 'If I just kept going…', 'I’m not sure it’ll work, but this week I’ll…'],
 };
-// One example per set, always labeled as ours. Never stored with visitors' answers; steps aside once a set has 3 real ones.
-const EXAMPLES = {
-  '2026-12-06': 'By March, I want to have people over for dinner once a month. I’d know it’s working if I stop apologizing for the mess. Today I’m texting two friends a date.',
-  '2026-11-22': 'I didn’t used to appreciate slow mornings. Then I had a year without any. Now I make the coffee before I look at my phone, and that’s the whole ritual.',
-  '2026-11-01': 'Lately I’ve noticed that I say “I’m good” before I’ve checked. I think it comes from not wanting to be a lot. This month I’m going to try answering honestly with one person.',
-  '2026-10-18': 'Most of my energy goes to other people’s deadlines. My week would feel better if one evening had nothing on it, so I’m guarding Tuesdays.',
-  '2026-10-04': 'I’ve always handled conflict by going quiet. Next time, I’ll say “I need a day, but I do want to talk about this.”',
-  '2026-08-23': 'I keep asking other people about a decision I already made. Choosing myself looks like not opening the group chat for this one.',
-  '2026-08-09': 'I’m not sure it’ll work, but this week I’ll send the application before it feels ready.',
-};
 // Tay's own answers, one per question, shown as a single post. They show with their set and replace its example.
 const HOST = {
+  '2026-12-06': [
+    'Developing Intentional Spaces and building it into everything I’ve dreamed it could be. It hits one year in the next three months, and I’m excited to keep growing it into something that’s there for anyone who feels they need more community.',
+    'A full calendar, with plenty of chances for people to gather and meet, and feedback that someone met someone new and enjoyed their time. And me feeling good that I helped someone feel more seen.',
+    'My S.A.M. goal is a more consistent posting schedule: at least 12 posts a month, so more people hear about this community.',
+  ],
+  '2026-11-22': [
+    'The simple, quiet moments, and the time I spend with myself, really listening to my body and my mind and doing what they need.',
+    'Quitting alcohol. A year sober cut out the noise and the social barriers, and made me pay attention to my body, notice when I’m not happy or having fun in a situation, and respect those natural boundaries.',
+    'Not trying to fill every quiet moment with something to do. Sometimes a quiet moment is just meant to be quiet, and I want to be happy to be in it.',
+  ],
+  '2026-10-04': [
+    'My ability to maintain things. I get excited about starting something new and meeting people, but I often overlook the work it takes to keep those things going.',
+    'Probably the rush of finishing something new or making a new connection. That hit of accomplishment has shaped how I show up.',
+    'Checking in and doing my due diligence to maintain and build the connections that matter to me.',
+  ],
+  '2026-08-09': [
+    'Getting comfortable in this season of change. I feel pulled in so many directions at once, unsure what to feed first, and like I’m going through it all alone.',
+    'I’d get through it with a lot less stress and a lot more focus and confidence. I’d trust that God will have everything placed and lined up for me when I’m ready to receive it, and my whole attitude toward it would change.',
+    'Plan my next Intentional Spaces event and set it in stone. Speak it into existence, then follow through.',
+  ],
+  'growing-into': [
+    'Someone who is patient and willing to wait, with a mindset on the abundance she has instead of the scarcity she lacks.',
+    'Comparing myself to what other people have, and the longing that makes me feel bad about what I’m missing.',
+    'Giving gratitude for what’s already in my life, and removing the tools of destruction.',
+  ],
   '2027-01-03': [
     '2026 taught me that the happiness I can create for myself is so much more valuable than the happiness I find externally. I am learning not to let the “good” or the “bad” in life affect the positivity, happiness and contentment I radiate on my own.',
     'I’d make room for me. I’d put more time and consideration into what I need/want mentally and physically and decide if something is deserving of my time and energy.',
     'Dedicate 1 hour a day to me-time. An hour where I don’t talk to anyone, do not look at my phone, and am able to completely align within myself to do exactly what I want.',
   ],
 };
-const hostRows = set => HOST[set] ? [{ id: `host-${set}-1`, host: true, set, name: 'Tay', ...combine(HOST[set]), at: new Date(set + 'T12:00:00') }] : [];
+const hostRows = set => HOST[set] ? [{ id: `host-${set}-1`, host: true, set, name: 'Tay', ...combine(HOST[set]), at: new Date((/^\d{4}-/.test(set) ? set : '2026-12-28') + 'T12:00:00') }] : [];
 // Several answers become one numbered post. A single answer is saved plainly with its question number.
 const MAX = 1500; // per post; replies stop at 600. The database rules enforce both.
 function combine(list) {
   const a = list.map((t, i) => [i + 1, t.trim()]).filter(x => x[1]);
   return a.length === 1 ? { q: a[0][0], text: a[0][1] } : { q: 0, text: a.map(x => x.join('. ')).join('\n\n') };
 }
-const example = t => { const li = mk('li', 'example'); li.append(mk('p', 'tag', 'Example from Intentional Spaces'), mk('p', 'atext', t)); return li; };
 const DEFAULT = ['Lately I’ve been thinking about…', 'Honestly…', 'This week I’m going to…'];
 const mount = async box => {
   if (box.dataset.ready) return; box.dataset.ready = 1;
@@ -117,7 +131,7 @@ const mount = async box => {
     const all = await api.list(set), kids = id => all.filter(a => a.parent === id).sort((a, b) => a.at - b.at);
     const tops = all.filter(a => !a.parent).sort((a, b) => b.at - a.at);
     [...host, ...tops].forEach(a => ul.append(row(a, kids(a.id))));
-    if (!host.length) { if (!tops.length) ul.append(mk('li', 'none', 'This one’s wide open. Start us off?')); if (tops.length < 3 && EXAMPLES[set]) ul.append(example(EXAMPLES[set])); }
+    if (!host.length) { if (!tops.length) ul.append(mk('li', 'none', 'This one’s wide open. Start us off?'));  }
   }
   catch (e) { ul.append(mk('li', 'none', 'Answers aren’t loading right now. Try again in a bit.')); return; }
   if (!open) { w.append(mk('p', 'kind', 'New answers are paused right now.')); return; }
