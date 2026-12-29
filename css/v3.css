@@ -195,3 +195,7 @@ nav.topnav details.menu{order:2}
 .glock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.gcard,.gcard img,.gdlg .strip a,.gdlg .strip img{transition:none}.gdlg[open],.aform.pop{animation:none}.gcard:hover,.gdlg .strip a:hover,.gcard:hover img,.gdlg .strip a:hover img{transform:none}}
 button.btn,.acta .btn,.gclose,.aform .btn{font-family:inherit;letter-spacing:-.01em}
+/* --- v3e: answers use the full column (the About page's .host photo rule was capping them at 20rem) --- */
+.answers{max-width:48rem}
+.answers li.host{flex:none;max-width:none;width:100%}
+.answers li .atext{font-size:1.125rem;line-height:1.55}
