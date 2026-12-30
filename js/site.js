@@ -8,7 +8,7 @@
   const IG = 'https://www.instagram.com/intentspce/';
 
   // ---------- photo gallery (home page) ----------
-  const g = $('.photos'), pauseBtn = $('.pause');
+  const g = $('.photos'), pauseBtn = $('.pause:not(.ppause)');
   if (g && pauseBtn) {
     let on = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const label = () => { pauseBtn.textContent = on ? 'Pause photos' : 'Play photos'; };
@@ -20,6 +20,10 @@
       g.scrollTo({ left: end ? 0 : g.scrollLeft + g.firstElementChild.clientWidth, behavior: 'smooth' });
     }, 3000);
   }
+
+  // ---------- partner strip ----------
+  const pp = $('.ppause');
+  if (pp) pp.onclick = () => { pp.textContent = pp.parentElement.classList.toggle('still') ? 'Play partners' : 'Pause partners'; };
 
   // ---------- events (data/events.json): dates on the page + event structured data for Google ----------
   if (document.querySelector('[data-s], [data-rsvp]')) {
