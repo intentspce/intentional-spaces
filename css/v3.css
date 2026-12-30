@@ -206,7 +206,13 @@ main>.partners>h2{font-size:1.05rem;font-weight:600;letter-spacing:-.01em;color:
 .pmarq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .ptrack{display:flex;width:max-content;animation:pslide 45s linear infinite}
 .ptrack ul{display:flex;flex:none;align-items:center;list-style:none;margin:0;padding:0}
-.ptrack li{flex:none;margin:0;padding:0 clamp(1.4rem,3.5vw,2.75rem);font-size:clamp(1.35rem,3vw,1.9rem);font-weight:700;letter-spacing:-.035em;white-space:nowrap;color:var(--mark)}
+.ptrack li{flex:none;display:flex;flex-direction:column;align-items:center;gap:.7rem;margin:0;padding:0 clamp(1.1rem,2.6vw,2rem)}
+.plogo{display:flex;align-items:center;justify-content:center;height:5.5rem}
+.plogo img{display:block;width:auto;height:auto;max-height:5.5rem;max-width:9rem}
+.plogo img.wide{max-width:11rem}
+.pname{font-size:.8125rem;line-height:1.2;white-space:nowrap;color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plogo .ink{filter:invert(1)}}
+:root[data-theme="dark"] .plogo .ink{filter:invert(1)}
 .partners.still .ptrack{animation-play-state:paused}.ppause{margin-top:1rem}
 @keyframes pslide{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ptrack{animation:none;width:auto}.ptrack ul{flex:1 1 auto;flex-wrap:wrap;justify-content:center;row-gap:.75rem}.ptrack ul[aria-hidden],.ppause{display:none}.pmarq{-webkit-mask-image:none;mask-image:none}}
